@@ -1,33 +1,20 @@
-# Android / Gradle
+﻿# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# IDE et éditeurs
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Android
+android/local.properties
+
+# Gradle
+.gradle/
 android/.gradle/
 android/build/
 android/app/build/
-android/local.properties
-android/.idea/
-*.iml
-
-#Python
-.venv/
-    pycache/
-*.pyc
-.ipynb_checkpoints/
-
-#IDE et syteme
-.idea/
-.vscode/
-.DS_Store
-
-# Environnement virtuel Python
-.venv/
-
-# Fichiers temporaires Python
-__pycache__/
-*.py[cod]
-
-# Cache Gradle et Android Studio
-.gradle/
-android/.gradle/
-
-# Fichiers temporaires IDE
-.idea/
-*.iml
