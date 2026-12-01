@@ -1,10 +1,14 @@
-#Python
+
+# Python
 .venv/
-    pycache/
+__pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-#IDE et syteme
+# IDE et système
 .idea/
 .vscode/
 .DS_Store
+
+# Cache Gradle
+android/.gradle/
