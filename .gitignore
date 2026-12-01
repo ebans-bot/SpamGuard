@@ -1,0 +1,10 @@
+#Python
+.venv/
+    pycache/
+*.pyc
+.ipynb_checkpoints/
+
+#IDE et syteme
+.idea/
+.vscode/
+.DS_Store
