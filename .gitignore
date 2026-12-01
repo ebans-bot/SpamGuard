@@ -1,3 +1,11 @@
+#Android/Gradle
+android/.gradle/
+andrdoid/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
 #Python
 .venv/
     pycache/
