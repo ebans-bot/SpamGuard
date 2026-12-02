@@ -1,0 +1,521 @@
+label,texte,lang,source
+ham,"Bonne soirée Alex, à demain à 10h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Alex, à lundi à 9h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Aminata, à vendredi à 8h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Chloé, à jeudi à 15h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Chloé, à samedi à 15h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Claire, à demain à 10h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Claire, à jeudi à 10h ",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Claire, à lundi à 18h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Fatou, à demain à 15h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Fatou, à lundi à 19h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Fatou, à mercredi à 14h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Inès, à samedi à 16h30 !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Kevin, à lundi à 10h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Lea, à jeudi à 11h ",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Lea, à vendredi à 11h ",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Lucas, à demain à 9h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Lucas, à mercredi à 8h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Lucas, à vendredi à 16h30 !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Marc, à samedi à 9h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Moussa, à lundi à 13h30 !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Moussa, à lundi à 20h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Moussa, à mercredi à 8h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Nadia, à mardi à 16h30 !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Nadia, à mercredi à 15h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Paul, à jeudi à 13h30 !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Sarah, à demain à 10h ",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Sarah, à demain à 10h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Sarah, à jeudi à 10h ",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Sarah, à lundi à 10h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Sarah, à mardi à 8h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Sarah, à mercredi à 8h30 ",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Sarah, à vendredi à 11h !",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Théo, à demain à 9h ",fr,synthetic_fr_legitimate
+ham,"Bonne soirée Théo, à samedi à 19h ",fr,synthetic_fr_legitimate
+ham,"Coucou Alex, on se retrouve devant la cafétéria vers 14h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Aminata, on se retrouve devant la bibliothèque vers 13h30 ?",fr,synthetic_fr_legitimate
+ham,"Coucou Aminata, on se retrouve devant la cafétéria vers 10h15 ?",fr,synthetic_fr_legitimate
+ham,"Coucou Aminata, on se retrouve devant la gare vers 10h ",fr,synthetic_fr_legitimate
+ham,"Coucou Chloé, on se retrouve devant le campus vers 18h ",fr,synthetic_fr_legitimate
+ham,"Coucou Chloé, on se retrouve devant le marché vers 15h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Chloé, on se retrouve devant le marché vers 8h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Claire, on se retrouve devant la boulangerie vers 10h15 ?",fr,synthetic_fr_legitimate
+ham,"Coucou Claire, on se retrouve devant la boulangerie vers 8h ",fr,synthetic_fr_legitimate
+ham,"Coucou Claire, on se retrouve devant la salle de TD vers 8h30 ?",fr,synthetic_fr_legitimate
+ham,"Coucou Fatou, on se retrouve devant le stade vers 17h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Fatou, on se retrouve devant le stade vers 20h ",fr,synthetic_fr_legitimate
+ham,"Coucou Inès, on se retrouve devant la salle de TD vers 14h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Inès, on se retrouve devant le campus vers 8h30 ",fr,synthetic_fr_legitimate
+ham,"Coucou Kevin, on se retrouve devant la boulangerie vers 17h ",fr,synthetic_fr_legitimate
+ham,"Coucou Kevin, on se retrouve devant le campus vers 16h30 ?",fr,synthetic_fr_legitimate
+ham,"Coucou Lucas, on se retrouve devant la cafétéria vers 10h15 ?",fr,synthetic_fr_legitimate
+ham,"Coucou Lucas, on se retrouve devant le campus vers 8h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Moussa, on se retrouve devant le campus vers 17h ",fr,synthetic_fr_legitimate
+ham,"Coucou Nadia, on se retrouve devant la boulangerie vers 17h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Nadia, on se retrouve devant la gare vers 11h ",fr,synthetic_fr_legitimate
+ham,"Coucou Paul, on se retrouve devant le campus vers 19h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Sarah, on se retrouve devant l'amphi A vers 8h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Sarah, on se retrouve devant le laboratoire vers 18h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Théo, on se retrouve devant le campus vers 20h ?",fr,synthetic_fr_legitimate
+ham,"Coucou Théo, on se retrouve devant le stade vers 10h ",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur Linux.",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur Python",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur Python.",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur algorithmique",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur algorithmique.",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur architecture",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur bases de données",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur bases de données.",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur protocoles",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur protocoles.",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur systèmes.",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur sécurité",fr,synthetic_fr_legitimate
+ham,"Désolé pour le retard, j'étais en réunion de travail sur sécurité.",fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour l'exercice ?,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour la maquette ,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour la maquette ?,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour la présentation ,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour la présentation ?,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le compte rendu ,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le compte rendu ?,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le diaporama ,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le diaporama ?,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le dépôt git ,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le dépôt git ?,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le rapport ,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le rapport ?,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le script ,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour le script ?,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour les notes ,fr,synthetic_fr_legitimate
+ham,Est-ce que quelqu'un a noté les consignes pour les notes ?,fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers l'amphi A.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la bibliothèque",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la bibliothèque.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la boulangerie",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la boulangerie.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la cafétéria",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la cafétéria.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la gare",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la gare.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers la salle de TD.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers le campus",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers le campus.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers le laboratoire.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers le marché",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers le marché.",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers le stade",fr,synthetic_fr_legitimate
+ham,"Il pleut beaucoup ici, prends un parapluie si tu sors vers le stade.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Alex, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Aminata, je regarde ça dès que j'ai fini",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Aminata, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Chloé, je regarde ça dès que j'ai fini",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Claire, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Fatou, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Inès, je regarde ça dès que j'ai fini",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Kevin, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Lea, je regarde ça dès que j'ai fini",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Lea, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Lucas, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Marc, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Moussa, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Nadia, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Paul, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Sarah, je regarde ça dès que j'ai fini",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Théo, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai bien reçu ton message Yann, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"J'ai poussé les modifs sur la branche, tu peux tester quand tu veux",fr,synthetic_fr_legitimate
+ham,"J'ai poussé les modifs sur la branche, tu peux tester quand tu veux.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à l'amphi A dans une dizaine de minutes",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à l'amphi A dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la bibliothèque dans une dizaine de minutes",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la bibliothèque dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la boulangerie dans une dizaine de minutes",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la boulangerie dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la cafétéria dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la gare dans une dizaine de minutes",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la gare dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la salle de TD dans une dizaine de minutes",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à la salle de TD dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à le campus dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à le laboratoire dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à le marché dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à le stade dans une dizaine de minutes",fr,synthetic_fr_legitimate
+ham,"Je suis dans le bus, j'arrive à le stade dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,Le cours de Linux de demain est décalé à 14h en le campus.,fr,synthetic_fr_legitimate
+ham,Le cours de Linux de mardi est décalé à 20h en la cafétéria.,fr,synthetic_fr_legitimate
+ham,Le cours de Linux de vendredi est décalé à 14h en le laboratoire,fr,synthetic_fr_legitimate
+ham,Le cours de Python de demain est décalé à 11h en le campus.,fr,synthetic_fr_legitimate
+ham,Le cours de Python de lundi est décalé à 9h en le laboratoire.,fr,synthetic_fr_legitimate
+ham,Le cours de Python de samedi est décalé à 11h en la bibliothèque.,fr,synthetic_fr_legitimate
+ham,Le cours de algorithmique de jeudi est décalé à 13h30 en la bibliothèque.,fr,synthetic_fr_legitimate
+ham,Le cours de algorithmique de mardi est décalé à 8h30 en la bibliothèque,fr,synthetic_fr_legitimate
+ham,Le cours de algorithmique de samedi est décalé à 13h30 en la boulangerie.,fr,synthetic_fr_legitimate
+ham,Le cours de algorithmique de samedi est décalé à 14h en la salle de TD.,fr,synthetic_fr_legitimate
+ham,Le cours de algorithmique de samedi est décalé à 19h en la cafétéria,fr,synthetic_fr_legitimate
+ham,Le cours de architecture de demain est décalé à 11h en le stade.,fr,synthetic_fr_legitimate
+ham,Le cours de protocoles de lundi est décalé à 18h en la bibliothèque.,fr,synthetic_fr_legitimate
+ham,Le cours de protocoles de mercredi est décalé à 14h en la gare.,fr,synthetic_fr_legitimate
+ham,Le cours de protocoles de mercredi est décalé à 18h en le campus.,fr,synthetic_fr_legitimate
+ham,Le cours de protocoles de samedi est décalé à 18h en la boulangerie.,fr,synthetic_fr_legitimate
+ham,Le cours de protocoles de vendredi est décalé à 16h30 en le campus,fr,synthetic_fr_legitimate
+ham,Le cours de routage de jeudi est décalé à 16h30 en l'amphi A.,fr,synthetic_fr_legitimate
+ham,Le cours de routage de lundi est décalé à 17h en la cafétéria.,fr,synthetic_fr_legitimate
+ham,Le cours de routage de mercredi est décalé à 20h en la bibliothèque.,fr,synthetic_fr_legitimate
+ham,Le cours de réseaux de demain est décalé à 9h en le laboratoire.,fr,synthetic_fr_legitimate
+ham,Le cours de réseaux de mercredi est décalé à 10h en le stade.,fr,synthetic_fr_legitimate
+ham,Le cours de réseaux de mercredi est décalé à 16h30 en la salle de TD,fr,synthetic_fr_legitimate
+ham,Le cours de systèmes de demain est décalé à 10h15 en le stade.,fr,synthetic_fr_legitimate
+ham,Le cours de systèmes de jeudi est décalé à 19h en la bibliothèque,fr,synthetic_fr_legitimate
+ham,Le cours de systèmes de mercredi est décalé à 10h en la gare.,fr,synthetic_fr_legitimate
+ham,Le cours de systèmes de samedi est décalé à 13h30 en la bibliothèque,fr,synthetic_fr_legitimate
+ham,Le cours de systèmes de vendredi est décalé à 11h en le marché.,fr,synthetic_fr_legitimate
+ham,Le cours de sécurité de jeudi est décalé à 20h en l'amphi A,fr,synthetic_fr_legitimate
+ham,Le cours de sécurité de jeudi est décalé à 9h en l'amphi A,fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans l'amphi A, je te réponds plus tard",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans l'amphi A, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans la bibliothèque, je te réponds plus tard",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans la cafétéria, je te réponds plus tard",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans la cafétéria, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans la salle de TD, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans le campus, je te réponds plus tard",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans le campus, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans le laboratoire, je te réponds plus tard",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans le laboratoire, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans le marché, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans le stade, je te réponds plus tard",fr,synthetic_fr_legitimate
+ham,"Le wifi coupe un peu dans le stade, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur l'exercice, tout fonctionne maintenant",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur l'exercice, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur la maquette, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur la présentation, tout fonctionne maintenant",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur la présentation, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur le TP, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur le compte rendu, tout fonctionne maintenant",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur le diaporama, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur le dépôt git, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur le rapport, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur le script, tout fonctionne maintenant",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur le script, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"Merci pour ton aide sur les notes, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer l'exercice de Python avant 8h30 ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer l'exercice de architecture avant 14h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer l'exercice de architecture avant 14h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer l'exercice de protocoles avant 10h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer l'exercice de routage avant 19h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer l'exercice de réseaux avant 11h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer la maquette de Python avant 11h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer la maquette de protocoles avant 10h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer la maquette de protocoles avant 10h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer la maquette de sécurité avant 19h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer la présentation de Python avant 17h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer la présentation de protocoles avant 17h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer la présentation de routage avant 8h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le TP de réseaux avant 15h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le TP de systèmes avant 13h30 ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le TP de systèmes avant 8h30 ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le compte rendu de Python avant 16h30 ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le compte rendu de Python avant 20h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le compte rendu de bases de données avant 8h30 ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le diaporama de protocoles avant 17h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le diaporama de systèmes avant 18h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le dépôt git de algorithmique avant 14h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le rapport de Linux avant 8h30 ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le rapport de algorithmique avant 15h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le rapport de bases de données avant 8h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le rapport de routage avant 20h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le rapport de systèmes avant 10h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le script de Linux avant 15h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le script de Linux avant 17h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le script de protocoles avant 13h30 ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le script de routage avant 14h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer le script de sécurité avant 9h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer les notes de Linux avant 10h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer les notes de Linux avant 9h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer les notes de architecture avant 10h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer les notes de architecture avant 14h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer les notes de architecture avant 15h ce soir.,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer les notes de bases de données avant 18h ce soir,fr,synthetic_fr_legitimate
+ham,N'oublie pas de m'envoyer les notes de protocoles avant 8h30 ce soir.,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 10h à la cafétéria ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 10h à la gare ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 10h15 à la bibliothèque ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 11h à la gare ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 14h à la boulangerie ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 14h à la salle de TD ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 15h à la boulangerie ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 15h à la cafétéria ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 15h à la salle de TD ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 15h à le stade ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 16h30 à la boulangerie ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 16h30 à la cafétéria ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 16h30 à le laboratoire ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 16h30 à le stade ou tu rentres direct ,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 17h à la boulangerie ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 17h à la cafétéria ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 17h à le laboratoire ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 18h à l'amphi A ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 18h à la bibliothèque ou tu rentres direct ,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 18h à la boulangerie ou tu rentres direct ,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 18h à la gare ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 19h à le campus ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 19h à le stade ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 20h à la salle de TD ou tu rentres direct ,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 20h à la salle de TD ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 20h à le stade ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 8h à l'amphi A ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 8h à la boulangerie ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 8h30 à la bibliothèque ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 9h à la cafétéria ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,On mange ensemble à 9h à le laboratoire ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour l'exercice,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour l'exercice.,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour la maquette,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour la maquette.,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour la présentation,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour la présentation.,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour le TP,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour le TP.,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour le diaporama,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour le diaporama.,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour le dépôt git.,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour le rapport.,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour le script,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour le script.,fr,synthetic_fr_legitimate
+ham,Rappelle-moi quand tu as cinq minutes pour les notes.,fr,synthetic_fr_legitimate
+ham,"Salut Alex, tu arrives à quelle heure pour le TD de architecture à 13h30 ?",fr,synthetic_fr_legitimate
+ham,"Salut Aminata, tu arrives à quelle heure pour le TD de Python à 9h ?",fr,synthetic_fr_legitimate
+ham,"Salut Aminata, tu arrives à quelle heure pour le TD de bases de données à 13h30 ?",fr,synthetic_fr_legitimate
+ham,"Salut Aminata, tu arrives à quelle heure pour le TD de sécurité à 20h ?",fr,synthetic_fr_legitimate
+ham,"Salut Chloé, tu arrives à quelle heure pour le TD de sécurité à 13h30 ?",fr,synthetic_fr_legitimate
+ham,"Salut Claire, tu arrives à quelle heure pour le TD de Linux à 13h30 ?",fr,synthetic_fr_legitimate
+ham,"Salut Claire, tu arrives à quelle heure pour le TD de routage à 17h ?",fr,synthetic_fr_legitimate
+ham,"Salut Fatou, tu arrives à quelle heure pour le TD de routage à 11h ?",fr,synthetic_fr_legitimate
+ham,"Salut Inès, tu arrives à quelle heure pour le TD de Linux à 18h ?",fr,synthetic_fr_legitimate
+ham,"Salut Kevin, tu arrives à quelle heure pour le TD de bases de données à 10h ?",fr,synthetic_fr_legitimate
+ham,"Salut Kevin, tu arrives à quelle heure pour le TD de routage à 10h15 ?",fr,synthetic_fr_legitimate
+ham,"Salut Lea, tu arrives à quelle heure pour le TD de algorithmique à 10h ",fr,synthetic_fr_legitimate
+ham,"Salut Lea, tu arrives à quelle heure pour le TD de systèmes à 17h ?",fr,synthetic_fr_legitimate
+ham,"Salut Lucas, tu arrives à quelle heure pour le TD de Linux à 19h ",fr,synthetic_fr_legitimate
+ham,"Salut Lucas, tu arrives à quelle heure pour le TD de protocoles à 8h ",fr,synthetic_fr_legitimate
+ham,"Salut Lucas, tu arrives à quelle heure pour le TD de routage à 15h ?",fr,synthetic_fr_legitimate
+ham,"Salut Marc, tu arrives à quelle heure pour le TD de algorithmique à 15h ?",fr,synthetic_fr_legitimate
+ham,"Salut Moussa, tu arrives à quelle heure pour le TD de algorithmique à 20h ",fr,synthetic_fr_legitimate
+ham,"Salut Moussa, tu arrives à quelle heure pour le TD de architecture à 10h15 ",fr,synthetic_fr_legitimate
+ham,"Salut Moussa, tu arrives à quelle heure pour le TD de architecture à 16h30 ?",fr,synthetic_fr_legitimate
+ham,"Salut Paul, tu arrives à quelle heure pour le TD de systèmes à 15h ?",fr,synthetic_fr_legitimate
+ham,"Salut Sarah, tu arrives à quelle heure pour le TD de Python à 14h ",fr,synthetic_fr_legitimate
+ham,"Salut Théo, tu arrives à quelle heure pour le TD de protocoles à 9h ?",fr,synthetic_fr_legitimate
+ham,"Salut Théo, tu arrives à quelle heure pour le TD de routage à 15h ?",fr,synthetic_fr_legitimate
+ham,"Salut Yann, tu arrives à quelle heure pour le TD de Python à 10h ?",fr,synthetic_fr_legitimate
+ham,"Salut Yann, tu arrives à quelle heure pour le TD de bases de données à 18h ?",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en Linux, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en Python, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en algorithmique, c'était bien clair",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en architecture, c'était bien clair",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en architecture, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en bases de données, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en protocoles, c'était bien clair",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en protocoles, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en routage, c'était bien clair",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en routage, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en réseaux, c'était bien clair",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en réseaux, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en systèmes, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"Super séance aujourd'hui en sécurité, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,Tu es dispo jeudi après 10h pour réviser architecture ensemble ,fr,synthetic_fr_legitimate
+ham,Tu es dispo jeudi après 11h pour réviser systèmes ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo jeudi après 13h30 pour réviser systèmes ensemble ,fr,synthetic_fr_legitimate
+ham,Tu es dispo jeudi après 14h pour réviser routage ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo jeudi après 19h pour réviser bases de données ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo jeudi après 8h30 pour réviser réseaux ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo jeudi après 9h pour réviser systèmes ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo lundi après 13h30 pour réviser sécurité ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo lundi après 14h pour réviser systèmes ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo lundi après 19h pour réviser Python ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo lundi après 20h pour réviser systèmes ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo lundi après 8h pour réviser Linux ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo lundi après 8h30 pour réviser bases de données ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo lundi après 9h pour réviser sécurité ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mardi après 13h30 pour réviser algorithmique ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mardi après 14h pour réviser algorithmique ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mardi après 8h pour réviser Python ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mercredi après 11h pour réviser Linux ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mercredi après 16h30 pour réviser protocoles ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mercredi après 18h pour réviser réseaux ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mercredi après 8h pour réviser Python ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mercredi après 8h pour réviser routage ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo mercredi après 9h pour réviser algorithmique ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo samedi après 10h15 pour réviser protocoles ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo samedi après 11h pour réviser Python ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo samedi après 11h pour réviser algorithmique ensemble ,fr,synthetic_fr_legitimate
+ham,Tu es dispo samedi après 11h pour réviser routage ensemble ,fr,synthetic_fr_legitimate
+ham,Tu es dispo samedi après 13h30 pour réviser bases de données ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo samedi après 14h pour réviser systèmes ensemble ,fr,synthetic_fr_legitimate
+ham,Tu es dispo vendredi après 15h pour réviser Linux ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo vendredi après 16h30 pour réviser réseaux ensemble ,fr,synthetic_fr_legitimate
+ham,Tu es dispo vendredi après 8h pour réviser routage ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu es dispo vendredi après 8h30 pour réviser systèmes ensemble ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre de l'eau en passant près de la boulangerie stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre de l'eau en passant près de la cafétéria stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre de l'eau en passant près de la gare stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre des fruits en passant près de l'amphi A stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre des fruits en passant près de la gare stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre des fruits en passant près de la salle de TD stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre des fruits en passant près de le marché stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du café en passant près de l'amphi A stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du café en passant près de la boulangerie stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du café en passant près de la cafétéria stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du café en passant près de la gare stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du café en passant près de le campus stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du café en passant près de le laboratoire stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du café en passant près de le marché stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du café en passant près de le stade stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du lait en passant près de l'amphi A stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du lait en passant près de la gare stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du lait en passant près de la salle de TD stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du lait en passant près de le campus stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du lait en passant près de le stade stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du pain en passant près de l'amphi A stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du pain en passant près de la bibliothèque stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du pain en passant près de la cafétéria stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du pain en passant près de le marché stp ?,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du riz en passant près de la boulangerie stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du riz en passant près de la cafétéria stp ,fr,synthetic_fr_legitimate
+ham,Tu peux prendre du riz en passant près de le laboratoire stp ?,fr,synthetic_fr_legitimate
+ham,"bonne soirée alex, à samedi à 16h30 !",fr,synthetic_fr_legitimate
+ham,"bonne soirée aminata, à mercredi à 10h !",fr,synthetic_fr_legitimate
+ham,"bonne soirée chloé, à mardi à 8h30 !",fr,synthetic_fr_legitimate
+ham,"bonne soirée chloé, à vendredi à 13h30 !",fr,synthetic_fr_legitimate
+ham,"bonne soirée fatou, à demain à 18h !",fr,synthetic_fr_legitimate
+ham,"bonne soirée kevin, à lundi à 13h30 !",fr,synthetic_fr_legitimate
+ham,"bonne soirée kevin, à vendredi à 15h !",fr,synthetic_fr_legitimate
+ham,"bonne soirée lea, à demain à 19h !",fr,synthetic_fr_legitimate
+ham,"bonne soirée marc, à jeudi à 11h !",fr,synthetic_fr_legitimate
+ham,"bonne soirée paul, à demain à 18h !",fr,synthetic_fr_legitimate
+ham,"bonne soirée théo, à vendredi à 8h30 !",fr,synthetic_fr_legitimate
+ham,"bonne soirée yann, à mercredi à 14h !",fr,synthetic_fr_legitimate
+ham,"coucou chloé, on se retrouve devant la cafétéria vers 8h ?",fr,synthetic_fr_legitimate
+ham,"coucou fatou, on se retrouve devant la gare vers 9h ?",fr,synthetic_fr_legitimate
+ham,"coucou fatou, on se retrouve devant le stade vers 11h ?",fr,synthetic_fr_legitimate
+ham,"coucou inès, on se retrouve devant la salle de td vers 8h ?",fr,synthetic_fr_legitimate
+ham,"coucou kevin, on se retrouve devant l'amphi a vers 20h ?",fr,synthetic_fr_legitimate
+ham,"coucou kevin, on se retrouve devant la salle de td vers 19h ?",fr,synthetic_fr_legitimate
+ham,"coucou lucas, on se retrouve devant l'amphi a vers 9h ?",fr,synthetic_fr_legitimate
+ham,"coucou lucas, on se retrouve devant le marché vers 11h ?",fr,synthetic_fr_legitimate
+ham,"coucou lucas, on se retrouve devant le marché vers 8h30 ?",fr,synthetic_fr_legitimate
+ham,"coucou marc, on se retrouve devant le marché vers 20h ?",fr,synthetic_fr_legitimate
+ham,"coucou nadia, on se retrouve devant la boulangerie vers 10h15 ?",fr,synthetic_fr_legitimate
+ham,"coucou paul, on se retrouve devant l'amphi a vers 10h ?",fr,synthetic_fr_legitimate
+ham,"coucou théo, on se retrouve devant l'amphi a vers 18h ?",fr,synthetic_fr_legitimate
+ham,"coucou théo, on se retrouve devant la boulangerie vers 10h15 ?",fr,synthetic_fr_legitimate
+ham,"coucou théo, on se retrouve devant le stade vers 11h ?",fr,synthetic_fr_legitimate
+ham,"désolé pour le retard, j'étais en réunion de travail sur architecture.",fr,synthetic_fr_legitimate
+ham,"désolé pour le retard, j'étais en réunion de travail sur protocoles.",fr,synthetic_fr_legitimate
+ham,"désolé pour le retard, j'étais en réunion de travail sur python.",fr,synthetic_fr_legitimate
+ham,"désolé pour le retard, j'étais en réunion de travail sur systèmes.",fr,synthetic_fr_legitimate
+ham,"désolé pour le retard, j'étais en réunion de travail sur sécurité.",fr,synthetic_fr_legitimate
+ham,est-ce que quelqu'un a noté les consignes pour l'exercice ?,fr,synthetic_fr_legitimate
+ham,est-ce que quelqu'un a noté les consignes pour la maquette ?,fr,synthetic_fr_legitimate
+ham,est-ce que quelqu'un a noté les consignes pour la présentation ?,fr,synthetic_fr_legitimate
+ham,est-ce que quelqu'un a noté les consignes pour le diaporama ?,fr,synthetic_fr_legitimate
+ham,est-ce que quelqu'un a noté les consignes pour le dépôt git ?,fr,synthetic_fr_legitimate
+ham,est-ce que quelqu'un a noté les consignes pour le tp ?,fr,synthetic_fr_legitimate
+ham,est-ce que quelqu'un a noté les consignes pour les notes ?,fr,synthetic_fr_legitimate
+ham,"il pleut beaucoup ici, prends un parapluie si tu sors vers la bibliothèque.",fr,synthetic_fr_legitimate
+ham,"il pleut beaucoup ici, prends un parapluie si tu sors vers la boulangerie.",fr,synthetic_fr_legitimate
+ham,"il pleut beaucoup ici, prends un parapluie si tu sors vers la gare.",fr,synthetic_fr_legitimate
+ham,"il pleut beaucoup ici, prends un parapluie si tu sors vers la salle de td.",fr,synthetic_fr_legitimate
+ham,"il pleut beaucoup ici, prends un parapluie si tu sors vers le campus.",fr,synthetic_fr_legitimate
+ham,"il pleut beaucoup ici, prends un parapluie si tu sors vers le laboratoire.",fr,synthetic_fr_legitimate
+ham,"j'ai bien reçu ton message claire, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"j'ai bien reçu ton message lea, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"j'ai bien reçu ton message marc, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"j'ai bien reçu ton message moussa, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"j'ai bien reçu ton message nadia, je regarde ça dès que j'ai fini.",fr,synthetic_fr_legitimate
+ham,"j'ai poussé les modifs sur la branche, tu peux tester quand tu veux.",fr,synthetic_fr_legitimate
+ham,"je suis dans le bus, j'arrive à l'amphi a dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"je suis dans le bus, j'arrive à la cafétéria dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"je suis dans le bus, j'arrive à la salle de td dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"je suis dans le bus, j'arrive à le campus dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,"je suis dans le bus, j'arrive à le laboratoire dans une dizaine de minutes.",fr,synthetic_fr_legitimate
+ham,le cours de algorithmique de mardi est décalé à 10h15 en l'amphi a.,fr,synthetic_fr_legitimate
+ham,le cours de architecture de mardi est décalé à 18h en le laboratoire.,fr,synthetic_fr_legitimate
+ham,le cours de bases de données de lundi est décalé à 20h en l'amphi a.,fr,synthetic_fr_legitimate
+ham,le cours de linux de jeudi est décalé à 18h en le campus.,fr,synthetic_fr_legitimate
+ham,le cours de linux de mardi est décalé à 19h en le marché.,fr,synthetic_fr_legitimate
+ham,le cours de protocoles de vendredi est décalé à 13h30 en le stade.,fr,synthetic_fr_legitimate
+ham,le cours de protocoles de vendredi est décalé à 18h en l'amphi a.,fr,synthetic_fr_legitimate
+ham,le cours de python de mercredi est décalé à 13h30 en le laboratoire.,fr,synthetic_fr_legitimate
+ham,le cours de python de samedi est décalé à 16h30 en la boulangerie.,fr,synthetic_fr_legitimate
+ham,le cours de python de vendredi est décalé à 8h30 en le campus.,fr,synthetic_fr_legitimate
+ham,le cours de routage de jeudi est décalé à 19h en la gare.,fr,synthetic_fr_legitimate
+ham,le cours de routage de mercredi est décalé à 8h30 en la bibliothèque.,fr,synthetic_fr_legitimate
+ham,le cours de réseaux de demain est décalé à 10h en le laboratoire.,fr,synthetic_fr_legitimate
+ham,le cours de sécurité de jeudi est décalé à 8h30 en la bibliothèque.,fr,synthetic_fr_legitimate
+ham,"le wifi coupe un peu dans l'amphi a, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"le wifi coupe un peu dans la bibliothèque, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"le wifi coupe un peu dans la cafétéria, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"le wifi coupe un peu dans la gare, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"le wifi coupe un peu dans la salle de td, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"le wifi coupe un peu dans le laboratoire, je te réponds plus tard.",fr,synthetic_fr_legitimate
+ham,"merci pour ton aide sur l'exercice, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"merci pour ton aide sur la présentation, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"merci pour ton aide sur le diaporama, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"merci pour ton aide sur le rapport, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,"merci pour ton aide sur le script, tout fonctionne maintenant.",fr,synthetic_fr_legitimate
+ham,n'oublie pas de m'envoyer la maquette de architecture avant 17h ce soir.,fr,synthetic_fr_legitimate
+ham,n'oublie pas de m'envoyer la présentation de linux avant 15h ce soir.,fr,synthetic_fr_legitimate
+ham,n'oublie pas de m'envoyer le compte rendu de architecture avant 16h30 ce soir.,fr,synthetic_fr_legitimate
+ham,n'oublie pas de m'envoyer le compte rendu de protocoles avant 15h ce soir.,fr,synthetic_fr_legitimate
+ham,n'oublie pas de m'envoyer le diaporama de python avant 9h ce soir.,fr,synthetic_fr_legitimate
+ham,n'oublie pas de m'envoyer le script de linux avant 13h30 ce soir.,fr,synthetic_fr_legitimate
+ham,n'oublie pas de m'envoyer le tp de routage avant 17h ce soir.,fr,synthetic_fr_legitimate
+ham,on mange ensemble à 10h à l'amphi a ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,on mange ensemble à 10h15 à la salle de td ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,on mange ensemble à 11h à la bibliothèque ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,on mange ensemble à 13h30 à la salle de td ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,on mange ensemble à 14h à la cafétéria ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,on mange ensemble à 15h à le stade ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,on mange ensemble à 8h30 à la salle de td ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,on mange ensemble à 9h à la gare ou tu rentres direct ?,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour l'exercice.,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour la maquette.,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour la présentation.,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour le compte rendu.,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour le diaporama.,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour le dépôt git.,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour le rapport.,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour le script.,fr,synthetic_fr_legitimate
+ham,rappelle-moi quand tu as cinq minutes pour le tp.,fr,synthetic_fr_legitimate
+ham,"salut chloé, tu arrives à quelle heure pour le td de linux à 16h30 ?",fr,synthetic_fr_legitimate
+ham,"salut fatou, tu arrives à quelle heure pour le td de réseaux à 10h15 ?",fr,synthetic_fr_legitimate
+ham,"salut fatou, tu arrives à quelle heure pour le td de systèmes à 16h30 ?",fr,synthetic_fr_legitimate
+ham,"salut inès, tu arrives à quelle heure pour le td de linux à 10h15 ?",fr,synthetic_fr_legitimate
+ham,"salut kevin, tu arrives à quelle heure pour le td de bases de données à 8h30 ?",fr,synthetic_fr_legitimate
+ham,"salut lucas, tu arrives à quelle heure pour le td de algorithmique à 10h ?",fr,synthetic_fr_legitimate
+ham,"salut marc, tu arrives à quelle heure pour le td de algorithmique à 11h ?",fr,synthetic_fr_legitimate
+ham,"salut marc, tu arrives à quelle heure pour le td de systèmes à 8h30 ?",fr,synthetic_fr_legitimate
+ham,"salut moussa, tu arrives à quelle heure pour le td de sécurité à 13h30 ?",fr,synthetic_fr_legitimate
+ham,"salut sarah, tu arrives à quelle heure pour le td de sécurité à 9h ?",fr,synthetic_fr_legitimate
+ham,"super séance aujourd'hui en bases de données, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"super séance aujourd'hui en linux, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"super séance aujourd'hui en python, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"super séance aujourd'hui en routage, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,"super séance aujourd'hui en systèmes, c'était bien clair.",fr,synthetic_fr_legitimate
+ham,tu es dispo demain après 10h15 pour réviser protocoles ensemble ?,fr,synthetic_fr_legitimate
+ham,tu es dispo demain après 16h30 pour réviser routage ensemble ?,fr,synthetic_fr_legitimate
+ham,tu es dispo demain après 9h pour réviser python ensemble ?,fr,synthetic_fr_legitimate
+ham,tu es dispo lundi après 11h pour réviser réseaux ensemble ?,fr,synthetic_fr_legitimate
+ham,tu es dispo mardi après 14h pour réviser routage ensemble ?,fr,synthetic_fr_legitimate
+ham,tu es dispo mardi après 8h pour réviser bases de données ensemble ?,fr,synthetic_fr_legitimate
+ham,tu es dispo samedi après 18h pour réviser bases de données ensemble ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre de l'eau en passant près de le laboratoire stp ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre des fruits en passant près de l'amphi a stp ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre des fruits en passant près de la salle de td stp ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre du café en passant près de le laboratoire stp ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre du café en passant près de le stade stp ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre du lait en passant près de le stade stp ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre du pain en passant près de la salle de td stp ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre du riz en passant près de la salle de td stp ?,fr,synthetic_fr_legitimate
+ham,tu peux prendre du riz en passant près de le marché stp ?,fr,synthetic_fr_legitimate

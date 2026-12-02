@@ -1,0 +1,20 @@
+{
+  "algorithme_retenu": "Régression logistique",
+  "seuil_spam": 0.3,
+  "nb_ham_fr_utilises": 520,
+  "date_entrainement": "2026-12-02 00:07",
+  "test_fr": {
+    "seuil_spam": 0.3,
+    "exactitude": 1.0,
+    "precision_spam": 1.0,
+    "rappel_spam": 1.0,
+    "f1_spam": 1.0
+  },
+  "test_en": {
+    "seuil_spam": 0.3,
+    "exactitude": 0.9881,
+    "precision_spam": 0.9722,
+    "rappel_spam": 0.9375,
+    "f1_spam": 0.9545
+  }
+}

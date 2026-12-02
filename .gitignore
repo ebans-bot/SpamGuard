@@ -1,20 +1,10 @@
-﻿# Python
-.venv/
-__pycache__/
-*.py[cod]
+﻿# Python 
+.venv/ 
+__pycache__/ 
+*.pyc 
 .ipynb_checkpoints/
 
-# IDE et éditeurs
-.idea/
-.vscode/
-*.iml
+# IDE et système 
+.idea/ 
+.vscode/ 
 .DS_Store
-
-# Android
-android/local.properties
-
-# Gradle
-.gradle/
-android/.gradle/
-android/build/
-android/app/build/
