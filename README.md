@@ -1,3 +1,7 @@
+# Nom et classe des binomes
+BALAWE NDIKWA BIENVENU ITT3-IR
+EBANA DJATO OTHNIEL DESIRE ITT3-RC
+
 # SpamGuard
 
 SpamGuard est un projet de détection de SMS frauduleux réalisé dans le cadre des travaux dirigés de développement des services et applications mobiles à SUP'PTIC.

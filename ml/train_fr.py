@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import json
 from datetime import datetime
 from pathlib import Path
@@ -24,6 +24,7 @@ DOSSIER = Path(__file__).resolve().parent
 FICHIER_EN = DOSSIER / "data" / "SMSSpamCollection"
 FICHIER_HAM_FR = DOSSIER / "data" / "ham_fr.csv"
 DATA_FR = DOSSIER / "data" / "processed_fr"
+MODELE_EN = DOSSIER / "modele" / "spam_model.joblib"
 DOSSIER_FR = DOSSIER / "modele" / "fr"
 
 
@@ -61,6 +62,7 @@ def charger_ham_fr() -> pd.DataFrame:
 
 
 def trouver_meilleur_seuil(y_true, probas_spam: np.ndarray) -> tuple[float, float]:
+    """Teste des seuils de 0.30 à 0.90 et retourne (seuil, f1_spam)."""
     meilleur_seuil = 0.50
     meilleur_f1 = -1.0
     for seuil in np.linspace(0.30, 0.90, 61):
@@ -138,6 +140,7 @@ def main() -> None:
         ignore_index=True,
     )
 
+    # Jeu de validation mixte (EN + FR) pour calibrer le seuil sans toucher au test
     X_val = pd.concat(
         [
             X_val_en,
@@ -155,6 +158,7 @@ def main() -> None:
         ignore_index=True,
     )
 
+    # Test FR enrichi de ham_fr (si disponible) pour mesurer aussi les faux positifs FR
     X_test_fr = pd.concat(
         [
             df_test_fr["text_clean"],
@@ -200,6 +204,7 @@ def main() -> None:
             meilleur_modele = pipeline
             meilleur_seuil = seuil_opt
 
+    # Ré-entraînement sur train + val avec le seuil retenu
     X_full = pd.concat([X_train, X_val], ignore_index=True)
     y_full = pd.concat([y_train, y_val], ignore_index=True)
     meilleur_modele.fit(X_full, y_full)
@@ -212,7 +217,7 @@ def main() -> None:
 
     pred_fr = np.where(probas_fr >= meilleur_seuil, "spam", "ham")
     print(f"\n>>> Modèle retenu : {meilleur_nom} (seuil={meilleur_seuil:.2f})")
-    print("\n--- Test FR (spams + ham_fr) ---")
+    print("\n--- Test FR (spams + ham_fr éventuels) ---")
     print(classification_report(y_test_fr, pred_fr, digits=3, zero_division=0))
     print(confusion_matrix(y_test_fr, pred_fr, labels=["ham", "spam"]))
 
