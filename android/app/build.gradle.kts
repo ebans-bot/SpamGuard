@@ -40,4 +40,17 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    
+	// Retrofit : communication avec le backend
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+
+    // Conversion JSON avec Gson
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+
+    // OkHttp : client HTTP
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    // ViewModel et LiveData
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
 }
