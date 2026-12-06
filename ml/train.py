@@ -10,8 +10,14 @@ import joblib
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (accuracy_score, classification_report, confusion_matrix,
-                  f1_score, precision_score, recall_score)
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
@@ -31,7 +37,7 @@ df = pd.read_csv(
     header=None,
     names=["label", "texte"],
     quoting=csv.QUOTE_NONE,
-    encoding="utf-8"
+    encoding="utf-8",
 )
 
 print(f"{len(df)} messages chargés")
@@ -44,10 +50,11 @@ print(df.sample(5, random_state=1).to_string())
 # stratify : même proportion de spams dans les deux parties
 # ---------------------------------------------------------------
 X_train, X_test, y_train, y_test = train_test_split(
-    df["texte"], df["label"],
+    df["texte"],
+    df["label"],
     test_size=0.2,
     random_state=42,
-    stratify=df["label"]
+    stratify=df["label"],
 )
 
 
@@ -78,12 +85,14 @@ for nom, modele in candidats.items():
     resultats[nom] = (
         modele,
         y_pred,
-        f1_score(y_test, y_pred, pos_label="spam")
+        f1_score(y_test, y_pred, pos_label="spam"),
     )
 
     print(f"\n===== {nom} =====")
     print(classification_report(y_test, y_pred, digits=3))
-    print("Matrice de confusion (lignes = réalité, colonnes = prédiction) [ham, spam] :")
+    print(
+        "Matrice de confusion (lignes = réalité, colonnes = prédiction) [ham, spam] :"
+    )
     print(confusion_matrix(y_test, y_pred, labels=["ham", "spam"]))
 
 

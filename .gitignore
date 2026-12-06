@@ -1,10 +1,10 @@
-# Python 
-.venv/ 
-__pycache__/ 
-*.pyc 
+# Environnement Python
+.venv/
+__pycache__/
+*.py[cod]
 .ipynb_checkpoints/
 
-# IDE et système 
-.idea/ 
-.vscode/ 
+# IDE et système
+.idea/
+.vscode/
 .DS_Store
