@@ -44,7 +44,7 @@ findViewById(R.id.btnColler).setOnClickListener(v -> collerDepuisPressePapiers()
 findViewById(R.id.chipArnaque).setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_arnaque)); 
 findViewById(R.id.chipNormal).setOnClickListener(v -> tilMessage.getEditText().setText(R.string.texte_exemple_normal)); 
 // 
-ViewModel viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class); 
+viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class); 
 viewModel.getAnalyse().observe(this, resultat -> { switch (resultat.etat) { 
 case CHARGEMENT: progress.setVisibility(View.VISIBLE); 
 btnAnalyser.setEnabled(false); 

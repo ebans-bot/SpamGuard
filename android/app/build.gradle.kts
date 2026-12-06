@@ -1,4 +1,4 @@
-plugins {
+﻿plugins {
     alias(libs.plugins.android.application)
 }
 
@@ -33,24 +33,19 @@ android {
 }
 
 dependencies {
+    implementation("androidx.lifecycle:lifecycle-livedata:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-viewmodel:2.8.7")
+    implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.google.code.gson:gson:2.11.0")
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
-    
-	// Retrofit : communication avec le backend
-    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
-
-    // Conversion JSON avec Gson
-    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
-
-    // OkHttp : client HTTP
-    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
-
-    // ViewModel et LiveData
-    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
-    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
 }
