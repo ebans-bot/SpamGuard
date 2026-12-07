@@ -24,8 +24,12 @@ public class AnalyseViewModel extends ViewModel {
     }
 
     public void analyser(String texte) {
+        analyser(texte, "en");
+    }
+
+    public void analyser(String texte, String langue) {
         analyse.setValue(Resultat.chargement());
-        repository.analyser(texte, analyse::setValue);
+        repository.analyser(texte, langue, analyse::setValue);
     }
 
     public LiveData<List<Analyse>> getHistorique() {

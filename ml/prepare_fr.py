@@ -75,58 +75,81 @@ def resolve_smsfr_path(input_path: Path) -> Path:
 
 
 def load_and_validate(path: Path) -> Tuple[pd.DataFrame, Dict[str, object]]:
-    """Valide 'smsfr' ligne par ligne et écarte les lignes incomplètes/tronquées."""
-    raw_lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-    if not raw_lines:
-        raise ValueError("Le fichier 'smsfr' est vide.")
-
-    header_cols = [c.strip() for c in raw_lines[0].split(",")]
-    if header_cols != EXPECTED_COLS:
-        raise ValueError(
-            f"En-tête invalide dans 'smsfr'. Attendu : {EXPECTED_COLS}, reçu : {header_cols}"
-        )
-
+    """Valide les enregistrements CSV, y compris les textes multilignes."""
     valid_rows: List[Dict[str, str]] = []
     rejected: List[Dict[str, object]] = []
-
-    for line_no, raw_line in enumerate(raw_lines[1:], start=2):
-        if not raw_line.strip():
-            continue
+    with path.open("r", encoding="utf-8", errors="replace", newline="") as source:
+        reader = csv.reader(source, delimiter=",", quotechar='"', strict=True)
         try:
-            parsed = next(csv.reader([raw_line], delimiter=",", quotechar='"'))
-        except csv.Error as exc:
-            rejected.append({"line": line_no, "reason": f"csv_error: {exc}"})
-            continue
+            header_cols = [column.strip() for column in next(reader)]
+        except StopIteration as exc:
+            raise ValueError("Le fichier 'smsfr' est vide.") from exc
 
-        if len(parsed) != len(EXPECTED_COLS):
-            rejected.append(
-                {
-                    "line": line_no,
-                    "reason": f"bad_column_count ({len(parsed)}/{len(EXPECTED_COLS)})",
-                }
+        if header_cols != EXPECTED_COLS:
+            raise ValueError(
+                f"En-tête invalide dans 'smsfr'. Attendu : {EXPECTED_COLS}, "
+                f"reçu : {header_cols}"
             )
-            continue
 
-        row = dict(zip(EXPECTED_COLS, [v.strip() for v in parsed]))
-        if not row["id"] or not row["text"]:
-            rejected.append({"line": line_no, "reason": "empty_id_or_text"})
-            continue
+        while True:
+            try:
+                parsed = next(reader)
+            except StopIteration:
+                break
+            except csv.Error as exc:
+                rejected.append(
+                    {"line": reader.line_num, "reason": f"csv_error: {exc}"}
+                )
+                continue
 
-        if row["spam_category"] not in VALID_CATEGORIES:
-            rejected.append(
-                {"line": line_no, "reason": f"unknown_category: {row['spam_category']}"}
-            )
-            continue
+            line_no = reader.line_num
+            if not parsed or all(not value.strip() for value in parsed):
+                continue
+            if len(parsed) != len(EXPECTED_COLS):
+                rejected.append(
+                    {
+                        "line": line_no,
+                        "reason": f"bad_column_count ({len(parsed)}/{len(EXPECTED_COLS)})",
+                    }
+                )
+                continue
 
-        valid_rows.append(row)
+            row = dict(zip(EXPECTED_COLS, [value.strip() for value in parsed]))
+            if not row["id"] or not row["text"]:
+                rejected.append({"line": line_no, "reason": "empty_id_or_text"})
+                continue
+
+            if row["spam_category"] not in VALID_CATEGORIES:
+                rejected.append(
+                    {
+                        "line": line_no,
+                        "reason": f"unknown_category: {row['spam_category']}",
+                    }
+                )
+                continue
+
+            if row["label"].lower() != "spam":
+                rejected.append(
+                    {"line": line_no, "reason": f"unsupported_label: {row['label']}"}
+                )
+                continue
+
+            valid_rows.append(row)
 
     if not valid_rows:
         raise ValueError("Aucune ligne valide trouvée dans 'smsfr'.")
 
+    try:
+        source_file = path.resolve().relative_to(
+            Path(__file__).resolve().parent.parent
+        ).as_posix()
+    except ValueError:
+        source_file = path.name
+
     report: Dict[str, object] = {
         "dataset_name": "smsfr",
         "lang": "fr",
-        "source_file": str(path),
+        "source_file": source_file,
         "valid_rows_before_dedup": len(valid_rows),
         "rejected_count": len(rejected),
         "rejected_details": rejected,

@@ -1,85 +1,64 @@
-# SpamGuard — Détection de spam SMS (`EN` & `FR`)
+# Extension française de SpamGuard
 
-## Vue d'ensemble et séparation des modèles
+L'écran d'analyse permet maintenant de choisir **Français** ou **English**. L'application transmet ce choix à `/api/analyser` dans le champ `langue` (`fr` ou `en`) ; l'API répond aussi avec `langue_modele` pour indiquer le modèle utilisé. Le modèle anglais reste sélectionné par défaut pour préserver le comportement antérieur. Les deux modèles sont chargés une seule fois au démarrage de l'API.
 
-**SpamGuard** repose sur une classification binaire (`ham` / `spam`) construite autour de pipelines `scikit-learn` (`TfidfVectorizer` en unigrammes/bigrammes + classifieur supervisé).
+## Données et préparation
 
-Pour répondre au besoin de détection en français tout en préservant l'existant :
+`ml/data/smsfr` est un CSV contenant 10 000 enregistrements logiques, dont 5 000 étiquetés `spam` et 5 000 `legitimate`. Plusieurs textes contiennent des retours à la ligne à l'intérieur de champs cités. `ml/prepare_fr.py` les lit comme des enregistrements CSV complets, normalise les textes, conserve les six catégories de spam prises en charge et écarte les 5 000 messages légitimes de catégorie `unknown` ainsi que les 250 messages `other_spam`.
 
-* **Flux de référence (`EN`) :** `ml/modele/spam_model.joblib` et `ml/modele/metrics.json` restent intacts.
-* **Flux bonus (`EN` + `FR`) :** les scripts dédiés (`ml/prepare_fr.py`, `ml/build_ham_fr.py`, `ml/train_fr.py`) et les artefacts (`ml/modele/fr/spam_model_fr.joblib`, `ml/modele/fr/metrics_fr.json`) sont isolés dans un espace dédié.
+Le corpus préparé contient 4 750 spams, découpés par `template_group` afin de garder chaque groupe dans un seul ensemble :
 
-## Comparatif détaillé des approches
+| Ensemble | Messages |
+| --- | ---: |
+| Entraînement | 3 376 |
+| Validation | 689 |
+| Test | 685 |
 
-### 1. Tableau comparatif global
+Les identifiants `synthetic-v11-*` et les formulations répétitives indiquent que ce corpus est synthétique. Les mesures ci-dessous décrivent ce jeu de données et ne prédisent pas à elles seules la performance sur des SMS réels.
 
-| Critère / Approche | Modèle EN seul (`spam_model.joblib`) | Mixte initial (`EN` + `smsfr` sans `ham` FR) | Mixte enrichi (`EN` + `smsfr` + `ham_fr.csv`) |
-| --- | --- | --- | --- |
-| **Données d'entraînement** | `SMSSpamCollection` (`ham` + `spam` EN) | `SMSSpamCollection` + `smsfr` (`spam` FR uniquement) | `SMSSpamCollection` + `smsfr` + `ham_fr.csv` (520 `ham` FR) |
-| **Rappel `spam` sur `test_fr**` | **0.545** (`373 / 685` détectés, `312` manqués) | **1.000** (`685 / 685` détectés) | **1.000** (`685 / 685` détectés) |
-| **Comportement sur `ham` FR** | Non calibré pour le français | **Biais fort vers `spam**` (`> 90 %` sur des SMS normaux) | **Corrigé** (`5.4 %` et `21.0 %` sur les exemples de test) |
-| **Algorithme retenu (FR)** | — (modèle EN existant) | Régression logistique (`F1_EN = 0.8922`) | Régression logistique (`F1_val = 0.9893`) |
-| **Seuil de décision** | `0.50` (standard `.predict()`) | `0.50` (standard `.predict()`) | `0.30` (calibré sur validation, à surveiller) |
-| **Risque principal** | Manque près de la moitié des arnaques FR | Faux positifs élevés sur SMS légitimes FR | Faux positifs potentiels sur SMS courts / hors gabarit |
+## Messages légitimes synthétiques
 
-### 2. Analyse des trois étapes
+`ml/build_ham_fr.py` génère 520 SMS légitimes français à partir de 18 modèles de phrases. Chaque ligne conserve son `template_group`. `ml/train_fr.py` répartit les groupes entiers entre entraînement, validation et test pour éviter qu'un même modèle de phrase se retrouve dans plusieurs ensembles.
 
-#### Étape A — Limite du modèle EN seul sur le français
+| Ensemble `ham_fr` | Messages | Groupes de modèles |
+| --- | ---: | ---: |
+| Entraînement | 353 | séparés |
+| Validation | 72 | séparés |
+| Test | 95 | séparés |
 
-* Évalué sur les **685** spams français de `test_fr.csv`, le modèle anglais obtient une **accuracy de 0.545** et un **rappel de 0.545** (`[[0, 0], [312, 373]]`).
-* **Conclusion :** un modèle entraîné uniquement sur l'anglais ne couvre pas suffisamment le vocabulaire et les tournures d'arnaques en français.
+Les formulations synthétiques couvrent peu de styles de communication. Les résultats sur `ham_fr` doivent donc être lus comme une vérification contrôlée, pas comme une mesure complète des faux positifs dans la vie réelle.
 
-#### Étape B — Entraînement mixte (`EN` + `smsfr`) sans `ham` en français
+## Entraînement bilingue et résultats
 
-* L'ajout des spams de `smsfr` fait passer le rappel sur `test_fr` à **1.000** (`685 / 685`) et permet à la **Régression logistique** d'atteindre **0.8922** de `F1_EN` (contre **0.7642** pour `Naive Bayes`).
-* **Limite observée :** comme `smsfr` ne contient aucun SMS légitime (`ham`) en français, le modèle associe facilement des mots français courants à `spam` (ex. *"Salut, tu arrives à quelle heure pour le TD de réseaux cet après-midi ?"* à **93.1%** `spam`).
+Le script `ml/train_fr.py` compare Naive Bayes et la régression logistique sur une validation combinant les données anglaises et françaises. Il choisit le modèle et le seuil selon le F1 spam, puis réentraîne le pipeline retenu sur entraînement + validation. Les jeux de test restent séparés.
 
-#### Étape C — Entraînement mixte enrichi avec `ham_fr.csv` (520 SMS légitimes FR)
+| Modèle | Seuil | Exactitude | Précision spam | Rappel spam | F1 spam |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bilingue sur le test FR (685 spam + 95 `ham` synthétiques) | 0,35 | 1,0000 | 1,0000 | 1,0000 | 1,0000 |
+| Bilingue sur le test EN | 0,35 | 0,9892 | 0,9905 | 0,9286 | 0,9585 |
+| Modèle anglais seul sur le même test FR | 0,50 | 0,6410 | 0,9765 | 0,6058 | 0,7477 |
 
-* L'ajout de `ml/data/ham_fr.csv` (**520** messages légitimes français générés via `ml/build_ham_fr.py`) rééquilibre l'apprentissage bilingue.
-* Sur les messages de vérification :
-* *"Alerte sécurité : votre compte bancaire est suspendu, cliquez ici pour vérifier."* → **68.5% (`SPAM`)**
-* *"Vous avez gagné un bon d'achat de 500 EUR, confirmez votre dossier rapidement."* → **92.9% (`SPAM`)**
-* *"Salut, tu arrives à quelle heure pour le TD de réseaux cet après-midi ?"* → **5.4% (`HAM`)**
-* *"N'oublie pas de push ton code sur la branche avant ce soir."* → **21.0% (`HAM`)**
-* Sur le test FR enrichi (**78 `ham` + 685 `spam` = 763 messages**), la matrice de confusion est `[[78, 0], [0, 685]]`.
+La matrice de confusion du modèle bilingue sur le test FR est `[[95, 0], [0, 685]]`. Pour le modèle anglais seul évalué sur les mêmes 780 messages, elle est `[[85, 10], [270, 415]]` (lignes : vrai `ham`, vrai `spam` ; colonnes : prédit `ham`, prédit `spam`).
 
+Les métriques enregistrées sont dans `ml/modele/fr/metrics_fr.json` et `ml/modele/fr/metrics_en_on_fr.json`. Le modèle bilingue est stocké dans `ml/modele/fr/spam_model_fr.joblib`. L'API emploie le seuil 0,50 pour le modèle anglais et le seuil 0,35 calibré pour le modèle français. Le choix de langue est mémorisé sur l'appareil. Le mode français est signalé comme expérimental dans l'interface, car les SMS français d'évaluation sont synthétiques.
 
-## Architecture et commandes d'exécution
+### Exemples de prédiction avec les artefacts actuels
 
-SpamGuard/
-└── ml/
-    ├── train.py                     # Entraînement de référence (EN)
-    ├── prepare_fr.py                # Nettoyage & splits par template_group (train/val/test_fr.csv)
-    ├── build_ham_fr.py              # Génération de 520 SMS légitimes FR (ham_fr.csv)
-    ├── train_fr.py                  # Entraînement mixte EN+FR, seuil & évaluation comparative
-    ├── data/
-    │   ├── SMSSpamCollection
-    │   ├── smsfr
-    │   ├── ham_fr.csv
-    │   └── processed_fr/
-    │       ├── train_fr.csv
-    │       ├── val_fr.csv
-    │       └── test_fr.csv
-    └── modele/
-        ├── spam_model.joblib        # Modèle EN de référence
-        ├── metrics.json
-        └── fr/
-            ├── spam_model_fr.joblib # Modèle mixte EN + FR retenu
-            └── metrics_fr.json
+| SMS français | Modèle anglais (seuil 0,50) | Modèle bilingue (seuil 0,35) |
+| --- | --- | --- |
+| Alerte sécurité : votre compte bancaire est suspendu, cliquez ici pour vérifier. | 13,4 % — `ham` | 71,0 % — `spam` |
+| Salut, tu arrives à quelle heure pour le TD de réseaux cet après-midi ? | — | 10,8 % — `ham` |
+| Vous avez gagné un bon d'achat de 500 EUR, confirmez votre dossier rapidement. | — | 92,5 % — `spam` |
+| N'oublie pas de push ton code sur la branche avant ce soir. | — | 19,9 % — `ham` |
 
-Commandes depuis la racine du projet (`SpamGuard`) :
+## Reproduire l'expérimentation
 
-python ml/prepare_fr.py
+Depuis la racine du dépôt, avec l'environnement Python activé :
+
+```bash
 python ml/build_ham_fr.py
+python ml/prepare_fr.py
 python ml/train_fr.py
+```
 
-## Remarques méthodologiques et limites
-
-> **1. Seuil calibré à `0.30` à surveiller en production :** La recherche de seuil sur la validation a retenu `0.30`. Bien que les résultats soient propres sur le jeu de test actuel, un seuil bas peut provoquer des faux positifs sur des SMS français très courts ou formulés différemment des modèles de `build_ham_fr.py`. Lors de l'intégration dans `api/main.py`, il est conseillé de comparer ce seuil à une plage `0.50`–`0.75` sur des messages réels.
-
-> **2. Asymétrie volumétrique `spam` FR / `ham` FR :** Le corpus `smsfr` comporte ~4 065 spams français contre 520 `ham` français dans `ham_fr.csv`. Ce déséquilibre reste un point d'attention pour la précision sur les messages légitimes en français.
-
-> **3. Nature synthétique actuelle de `ham_fr.csv` :** Les 520 messages de `ham_fr.csv` sont générés de manière structurée (`synthetic_fr_legitimate`). Intégrer progressivement des SMS légitimes authentiques (issus de corpus francophones publics comme `88milSMS` ou de cas d'usage réels) améliorera la généralisation hors gabarit.
-
-> **4. Intégration API (`api/main.py`) :** Charger `ml/modele/fr/spam_model_fr.joblib` et `seuil_spam` (`ml/modele/fr/metrics_fr.json`) de façon optionnelle ou dédiée permet d'exposer la détection `EN + FR` sans altérer le comportement du modèle anglais existant.
+Ces commandes régénèrent le corpus légitime synthétique, les partitions et les deux artefacts de métriques français. Elles ne modifient pas le modèle anglais de référence.

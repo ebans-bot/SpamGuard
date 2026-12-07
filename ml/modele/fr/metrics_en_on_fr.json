@@ -1,9 +1,11 @@
 {
-  "exactitude": 0.5445,
-  "precision_spam": 1.0,
-  "rappel_spam": 0.5445,
-  "f1_spam": 0.7051,
+  "seuil_spam": 0.5,
+  "exactitude": 0.641,
+  "precision_spam": 0.9765,
+  "rappel_spam": 0.6058,
+  "f1_spam": 0.7477,
   "modele_source": "ml/modele/spam_model.joblib",
-  "jeu_evaluation": "test_fr.csv",
-  "nb_test_fr": 685
+  "jeu_evaluation": "test_fr.csv + ham_fr de groupes réservés",
+  "nb_test_spam_fr": 685,
+  "nb_test_ham_fr": 95
 }

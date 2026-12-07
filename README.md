@@ -1,6 +1,6 @@
 # Nom et classe des binomes
-BALAWE NDIKWA BIENVENU ITT3-IR
-EBANA DJATO OTHNIEL DESIRE ITT3-RC
+BALAWE NDIKWA BIENVENU ITT3-IR (Etudiant A)
+EBANA DJATO OTHNIEL DESIRE ITT3-RC (Etudiant B)
 
 # SpamGuard
 
@@ -99,3 +99,43 @@ Le rappel de la classe `spam` doit donc être surveillé en priorité afin de li
 ## 8. Limites
 
 Le dataset utilisé est principalement constitué de SMS en anglais. Le modèle peut donc être moins performant sur les SMS frauduleux rédigés en français. Une amélioration future pourrait consister à intégrer des exemples de messages francophones dans les données d'entraînement.
+
+## 9. Installer et lancer le projet
+
+Depuis la racine du dépôt, créer et activer l'environnement Python :
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Le modèle et ses métriques sont déjà présents dans `ml/modele/`. Pour les régénérer à partir du dataset :
+
+```powershell
+python ml/train.py
+```
+
+Lancer l'API dans un terminal séparé :
+
+```powershell
+cd api
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+La documentation interactive est disponible à `http://localhost:8000/docs`. Dans Android Studio, ouvrir le dossier `android/`, démarrer un émulateur Android et lancer l'application. L'émulateur utilise `10.0.2.2` pour joindre le PC hôte. Sur Android 17 (API 37), l'application demande l'autorisation d'accès au réseau local au premier appel à l'API. L'URL vaut par défaut `http://10.0.2.2:8000/` et peut être remplacée à la compilation sans modifier le code : `-PspamguardApiBaseUrl=http://10.0.2.2:8001/`. Sur un téléphone réel, utiliser l'IP locale du PC dans cette propriété et autoriser cet hôte dans `network_security_config.xml` pour le développement en HTTP.
+
+## 10. Extension française
+
+Les scripts et limites de l'expérimentation bilingue sont décrits dans [README_FR.md](README_FR.md). Elle produit un modèle distinct ; l'API et l'application décrites dans ce README utilisent toujours le modèle anglais de référence.
+
+## 11. Captures de l'application
+
+Captures réalisées sur un émulateur Android 17 après connexion à l'API locale :
+
+| Écran | Capture |
+|---|---|
+| Analyse d'un SMS classé comme arnaque | ![Résultat arnaque](captures/01_analyse_arnaque.png) |
+| Analyse d'un SMS classé comme fiable | ![Résultat fiable](captures/02_analyse_fiable.png) |
+| Historique des deux analyses | ![Historique](captures/03_historique.png) |
+| Informations et métriques du modèle | ![Modèle](captures/04_modele.png) |

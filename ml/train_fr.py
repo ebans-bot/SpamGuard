@@ -16,7 +16,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GroupShuffleSplit, train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
 
@@ -52,13 +52,47 @@ def charger_split_fr(nom_fichier: str) -> pd.DataFrame:
 
 def charger_ham_fr() -> pd.DataFrame:
     if not FICHIER_HAM_FR.exists():
-        return pd.DataFrame(columns=["label", "texte"])
+        return pd.DataFrame(columns=["label", "texte", "template_group"])
     df_ham = pd.read_csv(FICHIER_HAM_FR, encoding="utf-8")
     df_ham = df_ham.dropna(subset=["texte"]).copy()
+    if "template_group" not in df_ham.columns:
+        raise ValueError(
+            "ham_fr.csv doit contenir template_group. "
+            "Relancez `python ml/build_ham_fr.py`."
+        )
     df_ham["label"] = "ham"
     df_ham["texte"] = df_ham["texte"].astype(str).str.strip()
     df_ham = df_ham[df_ham["texte"] != ""]
-    return df_ham[["label", "texte"]]
+    return df_ham[["label", "texte", "template_group"]]
+
+
+def separer_ham_fr(df_ham: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Sépare les SMS synthétiques par modèle de phrase, sans fuite entre jeux."""
+    if df_ham.empty:
+        colonnes = ["label", "texte", "template_group"]
+        vide = pd.DataFrame(columns=colonnes)
+        return vide.copy(), vide.copy(), vide.copy()
+
+    if df_ham["template_group"].nunique() < 3:
+        raise ValueError("Il faut au moins trois groupes de modèles pour séparer ham_fr.")
+
+    split_test = GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=42)
+    train_val_idx, test_idx = next(
+        split_test.split(df_ham, groups=df_ham["template_group"])
+    )
+    train_val = df_ham.iloc[train_val_idx].reset_index(drop=True)
+    test = df_ham.iloc[test_idx].reset_index(drop=True)
+
+    taille_val_relative = 0.15 / 0.85
+    split_val = GroupShuffleSplit(
+        n_splits=1, test_size=taille_val_relative, random_state=42
+    )
+    train_idx, val_idx = next(
+        split_val.split(train_val, groups=train_val["template_group"])
+    )
+    train = train_val.iloc[train_idx].reset_index(drop=True)
+    val = train_val.iloc[val_idx].reset_index(drop=True)
+    return train, val, test
 
 
 def trouver_meilleur_seuil(y_true, probas_spam: np.ndarray) -> tuple[float, float]:
@@ -113,15 +147,7 @@ def main() -> None:
     df_test_fr = charger_split_fr("test_fr.csv")
 
     df_ham_fr = charger_ham_fr()
-    if not df_ham_fr.empty and len(df_ham_fr) >= 6:
-        ham_train, ham_temp = train_test_split(
-            df_ham_fr, test_size=0.3, random_state=42
-        )
-        ham_val, ham_test = train_test_split(
-            ham_temp, test_size=0.5, random_state=42
-        )
-    else:
-        ham_train = ham_val = ham_test = pd.DataFrame(columns=["label", "texte"])
+    ham_train, ham_val, ham_test = separer_ham_fr(df_ham_fr)
 
     X_train = pd.concat(
         [
@@ -215,22 +241,51 @@ def main() -> None:
     probas_fr = meilleur_modele.predict_proba(X_test_fr)[:, idx_spam]
     probas_en = meilleur_modele.predict_proba(X_test_en)[:, idx_spam]
 
+    modele_en = joblib.load(MODELE_EN)
+    idx_spam_en = list(modele_en.classes_).index("spam")
+    probas_modele_en_fr = modele_en.predict_proba(X_test_fr)[:, idx_spam_en]
+    rapport_modele_en_fr = evaluer_avec_seuil(
+        y_test_fr, probas_modele_en_fr, seuil=0.50
+    )
+
     pred_fr = np.where(probas_fr >= meilleur_seuil, "spam", "ham")
     print(f"\n>>> Modèle retenu : {meilleur_nom} (seuil={meilleur_seuil:.2f})")
     print("\n--- Test FR (spams + ham_fr éventuels) ---")
     print(classification_report(y_test_fr, pred_fr, digits=3, zero_division=0))
     print(confusion_matrix(y_test_fr, pred_fr, labels=["ham", "spam"]))
+    pred_en_fr = np.where(probas_modele_en_fr >= 0.50, "spam", "ham")
+    print("\n--- Modèle anglais seul sur le même test FR (seuil=0.50) ---")
+    print(classification_report(y_test_fr, pred_en_fr, digits=3, zero_division=0))
+    print(confusion_matrix(y_test_fr, pred_en_fr, labels=["ham", "spam"]))
 
     rapport = {
         "algorithme_retenu": meilleur_nom,
         "seuil_spam": meilleur_seuil,
         "nb_ham_fr_utilises": len(df_ham_fr),
+        "splits_ham_fr": {
+            "train": len(ham_train),
+            "validation": len(ham_val),
+            "test": len(ham_test),
+        },
         "date_entrainement": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "test_fr": evaluer_avec_seuil(y_test_fr, probas_fr, meilleur_seuil),
         "test_en": evaluer_avec_seuil(y_test_en, probas_en, meilleur_seuil),
     }
     (DOSSIER_FR / "metrics_fr.json").write_text(
         json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    rapport_modele_en_fr.update(
+        {
+            "seuil_spam": 0.50,
+            "modele_source": "ml/modele/spam_model.joblib",
+            "jeu_evaluation": "test_fr.csv + ham_fr de groupes réservés",
+            "nb_test_spam_fr": int((y_test_fr == "spam").sum()),
+            "nb_test_ham_fr": int((y_test_fr == "ham").sum()),
+        }
+    )
+    (DOSSIER_FR / "metrics_en_on_fr.json").write_text(
+        json.dumps(rapport_modele_en_fr, ensure_ascii=False, indent=2),
+        encoding="utf-8",
     )
 
     exemples_fr = [

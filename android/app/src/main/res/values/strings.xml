@@ -6,6 +6,14 @@
     <string name="accueil_titre">Ce SMS est-il une arnaque ?</string>
     <string name="accueil_sous_titre">Collez le message : notre modèle l’analyse en une seconde.</string>
     <string name="hint_message">Message à analyser</string>
+    <string name="langue_message">Langue du message</string>
+    <string name="langue_fr">Français</string>
+    <string name="langue_en">English</string>
+    <string name="aide_modele_en">Modèle anglais, entraîné sur des SMS en anglais.</string>
+    <string name="aide_modele_fr">Modèle français expérimental, évalué sur des SMS synthétiques.</string>
+    <string name="modele_utilise_format">Modèle utilisé : %1$s</string>
+    <string name="modele_fr_nom">Français (expérimental)</string>
+    <string name="modele_en_nom">English</string>
     <string name="coller">Coller</string>
     <string name="essayer_exemple">Essayer un exemple</string>
     <string name="exemple_arnaque">Arnaque</string>
@@ -14,16 +22,19 @@
     <string name="erreur_vide">Saisissez ou collez un message</string>
     <string name="presse_papiers_vide">Le presse-papiers est vide</string>
     <string name="reessayer">Réessayer</string>
+    <string name="permission_reseau_refusee">L’accès au réseau local est nécessaire pour joindre l’API SpamGuard.</string>
     <string name="verdict_spam">Arnaque probable</string>
     <string name="verdict_fiable">Message fiable</string>
     <string name="confiance_format">Confiance du modèle : %d %%</string>
     <string name="conseil_spam">Ne rappelez pas ce numéro, ne cliquez sur aucun lien et ne communiquez jamais votre code PIN ou Mobile Money.</string>
     <string name="conseil_fiable">Rien de suspect détecté. Restez tout de même prudent si l’on vous demande de l’argent ou un code.</string>
-    <string name="note_modele">Modèle entraîné sur des SMS en anglais (SMS Spam Collection, UCI).</string>
+    <string name="note_modele">Une analyse automatique peut se tromper. Ne partagez jamais vos codes ou informations bancaires.</string>
 
     <!-- Exemples -->
     <string name="texte_exemple_arnaque">WINNER!! As a valued network customer you have been selected to receive a 900 prize reward! To claim call 09061701461. Claim code KL341.</string>
     <string name="texte_exemple_normal">Hey, are we still meeting at the library at 5pm? Let me know if you’re running late.</string>
+    <string name="texte_exemple_arnaque_fr">Alerte sécurité : votre compte est suspendu. Cliquez sur le lien pour confirmer vos informations.</string>
+    <string name="texte_exemple_normal_fr">Salut, tu arrives à quelle heure pour le cours cet après-midi ?</string>
 
     <!-- Menu -->
     <string name="menu_historique">Historique</string>

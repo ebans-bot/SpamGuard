@@ -8,7 +8,7 @@ DOSSIER = Path(__file__).resolve().parent
 SORTIE_HAM_FR = DOSSIER / "data" / "ham_fr.csv"
 
 
-def generer_ham_fr(nb_cible: int = 520, seed: int = 42) -> list[str]:
+def generer_ham_fr(nb_cible: int = 520, seed: int = 42) -> list[tuple[str, str]]:
     rng = random.Random(seed)
 
     prenoms = [
@@ -55,12 +55,13 @@ def generer_ham_fr(nb_cible: int = 520, seed: int = 42) -> list[str]:
         "Super séance aujourd'hui en {matiere}, c'était bien clair.",
     ]
 
-    messages_uniques: set[str] = set()
+    messages_uniques: dict[str, str] = {}
     securite_iterations = 0
 
     while len(messages_uniques) < nb_cible and securite_iterations < nb_cible * 25:
         securite_iterations += 1
-        modele = rng.choice(modeles)
+        modele_id = rng.randrange(len(modeles))
+        modele = modeles[modele_id]
         phrase = modele.format(
             prenom=rng.choice(prenoms),
             lieu=rng.choice(lieux),
@@ -78,9 +79,9 @@ def generer_ham_fr(nb_cible: int = 520, seed: int = 42) -> list[str]:
         elif variante < 0.45:
             phrase = phrase.rstrip(".!?")
 
-        messages_uniques.add(phrase)
+        messages_uniques.setdefault(phrase, f"ham_template_{modele_id:02d}")
 
-    return sorted(messages_uniques)
+    return sorted(messages_uniques.items())
 
 
 def main() -> None:
@@ -89,9 +90,11 @@ def main() -> None:
 
     with SORTIE_HAM_FR.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["label", "texte", "lang", "source"])
-        for msg in messages:
-            writer.writerow(["ham", msg, "fr", "synthetic_fr_legitimate"])
+        writer.writerow(["label", "texte", "lang", "source", "template_group"])
+        for msg, template_group in messages:
+            writer.writerow(
+                ["ham", msg, "fr", "synthetic_fr_legitimate", template_group]
+            )
 
     print(f"{len(messages)} messages 'ham' FR écrits dans {SORTIE_HAM_FR}")
 

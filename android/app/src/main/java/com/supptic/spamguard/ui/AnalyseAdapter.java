@@ -65,7 +65,7 @@ public class AnalyseAdapter extends ListAdapter<Analyse, AnalyseAdapter.AnalyseV
             tvTexte.setText(a.getTexte());
             tvVerdict.setText(spam ? R.string.verdict_spam : R.string.verdict_fiable);
             tvVerdict.setTextColor(couleur);
-            tvHeure.setText(" " + HEURE.format(new Date(a.getHorodatage())));
+            tvHeure.setText("· " + HEURE.format(new Date(a.getHorodatage())));
             tvPourcentage.setText(itemView.getContext()
                     .getString(R.string.pourcentage_format, a.getReponse().getConfiance()));
             tvPourcentage.setTextColor(couleur);

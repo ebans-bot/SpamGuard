@@ -1,5 +1,7 @@
 package com.supptic.spamguard.network;
 
+import com.supptic.spamguard.BuildConfig;
+
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
@@ -7,8 +9,6 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
-    // Sur un téléphone réel, remplacer l'hôte par l'adresse IP locale du PC.
-    private static final String BASE_URL = "http://10.0.2.2:8000/";
     private static ApiService api;
 
     public static synchronized ApiService getApi() {
@@ -19,7 +19,7 @@ public class RetrofitClient {
                     .build();
 
             api = new Retrofit.Builder()
-                    .baseUrl(BASE_URL)
+                    .baseUrl(BuildConfig.API_BASE_URL)
                     .client(client)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build()

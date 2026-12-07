@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.res.ColorStateList;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -11,6 +13,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
 import androidx.core.widget.NestedScrollView;
@@ -18,6 +22,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
@@ -27,11 +32,21 @@ import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
 public class MainActivity extends AppCompatActivity {
+    private static final String PREFS_LANGUE = "spamguard_preferences";
+    private static final String CLE_LANGUE = "langue_analyse";
+    private static final String PERMISSION_RESEAU_LOCAL =
+            "android.permission.ACCESS_LOCAL_NETWORK";
+
     private AnalyseViewModel viewModel;
+    private ActivityResultLauncher<String> demandePermissionReseauLocal;
+    private String texteEnAttente;
+    private String langueEnAttente;
     private TextInputLayout tilMessage;
     private MaterialButton btnAnalyser;
     private LinearProgressIndicator progress;
     private MaterialCardView cardResultat;
+    private MaterialButtonToggleGroup groupeLangue;
+    private TextView tvAideLangue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,11 +57,31 @@ public class MainActivity extends AppCompatActivity {
         btnAnalyser = findViewById(R.id.btnAnalyser);
         progress = findViewById(R.id.progress);
         cardResultat = findViewById(R.id.cardResultat);
+        groupeLangue = findViewById(R.id.groupeLangue);
+        tvAideLangue = findViewById(R.id.tvAideLangue);
+
+        String langueEnregistree = getSharedPreferences(PREFS_LANGUE, MODE_PRIVATE)
+                .getString(CLE_LANGUE, "en");
+        groupeLangue.check("fr".equals(langueEnregistree)
+                ? R.id.btnLangueFr : R.id.btnLangueEn);
+        actualiserAideLangue();
+        groupeLangue.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (isChecked) {
+                getSharedPreferences(PREFS_LANGUE, MODE_PRIVATE).edit()
+                        .putString(CLE_LANGUE, langueSelectionnee())
+                        .apply();
+                actualiserAideLangue();
+                cardResultat.setVisibility(View.GONE);
+            }
+        });
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_historique) {
                 startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            } else if (item.getItemId() == R.id.action_modele) {
+                startActivity(new Intent(this, ModeleActivity.class));
                 return true;
             }
             return false;
@@ -54,14 +89,26 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(R.id.btnColler)
                 .setOnClickListener(view -> collerDepuisPressePapiers());
-        findViewById(R.id.chipArnaque)
-                .setOnClickListener(view -> tilMessage.getEditText()
-                        .setText(R.string.texte_exemple_arnaque));
-        findViewById(R.id.chipNormal)
-                .setOnClickListener(view -> tilMessage.getEditText()
-                        .setText(R.string.texte_exemple_normal));
+        findViewById(R.id.chipArnaque).setOnClickListener(view -> remplirExemple(true));
+        findViewById(R.id.chipNormal).setOnClickListener(view -> remplirExemple(false));
 
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+        demandePermissionReseauLocal = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(), autorisee -> {
+                    if (autorisee && texteEnAttente != null) {
+                        String texte = texteEnAttente;
+                        texteEnAttente = null;
+                        String langue = langueEnAttente;
+                        langueEnAttente = null;
+                        viewModel.analyser(texte, langue);
+                    } else if (!autorisee) {
+                        Snackbar.make(findViewById(R.id.racine),
+                                        R.string.permission_reseau_refusee,
+                                        Snackbar.LENGTH_LONG)
+                                .setAction(R.string.reessayer, view -> lancerAnalyse())
+                                .show();
+                    }
+                });
         viewModel.getAnalyse().observe(this, resultat -> {
             switch (resultat.etat) {
                 case CHARGEMENT:
@@ -95,7 +142,35 @@ public class MainActivity extends AppCompatActivity {
 
         tilMessage.setError(null);
         cacherClavier();
-        viewModel.analyser(texte);
+        String langue = langueSelectionnee();
+        if (Build.VERSION.SDK_INT >= 37
+                && checkSelfPermission(PERMISSION_RESEAU_LOCAL)
+                        != PackageManager.PERMISSION_GRANTED) {
+            texteEnAttente = texte;
+            langueEnAttente = langue;
+            demandePermissionReseauLocal.launch(PERMISSION_RESEAU_LOCAL);
+            return;
+        }
+        viewModel.analyser(texte, langue);
+    }
+
+    private String langueSelectionnee() {
+        return groupeLangue.getCheckedButtonId() == R.id.btnLangueFr ? "fr" : "en";
+    }
+
+    private void actualiserAideLangue() {
+        tvAideLangue.setText("fr".equals(langueSelectionnee())
+                ? R.string.aide_modele_fr : R.string.aide_modele_en);
+    }
+
+    private void remplirExemple(boolean arnaque) {
+        boolean francais = "fr".equals(langueSelectionnee());
+        int ressource = francais
+                ? (arnaque ? R.string.texte_exemple_arnaque_fr
+                        : R.string.texte_exemple_normal_fr)
+                : (arnaque ? R.string.texte_exemple_arnaque
+                        : R.string.texte_exemple_normal);
+        tilMessage.getEditText().setText(ressource);
     }
 
     private void afficherResultat(ReponseAnalyse reponse) {
@@ -122,6 +197,11 @@ public class MainActivity extends AppCompatActivity {
         TextView tvConfiance = findViewById(R.id.tvConfiance);
         tvConfiance.setText(
                 getString(R.string.confiance_format, reponse.getConfiance()));
+        boolean modeleFrancais = "fr".equals(reponse.getLangueModele());
+        ((TextView) findViewById(R.id.tvModeleUtilise)).setText(
+                getString(R.string.modele_utilise_format,
+                        getString(modeleFrancais
+                                ? R.string.modele_fr_nom : R.string.modele_en_nom)));
         TextView tvConseil = findViewById(R.id.tvConseil);
         tvConseil.setText(spam ? R.string.conseil_spam : R.string.conseil_fiable);
 

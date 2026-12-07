@@ -6,6 +6,9 @@ public class ReponseAnalyse {
     private boolean spam;
     private String label;
 
+    @SerializedName("langue_modele")
+    private String langueModele;
+
     @SerializedName("probabilite_spam")
     private double probabiliteSpam;
 
@@ -15,6 +18,10 @@ public class ReponseAnalyse {
 
     public String getLabel() {
         return label;
+    }
+
+    public String getLangueModele() {
+        return langueModele;
     }
 
     public double getProbabiliteSpam() {

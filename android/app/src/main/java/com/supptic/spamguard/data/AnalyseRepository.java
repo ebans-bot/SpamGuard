@@ -38,7 +38,11 @@ public class AnalyseRepository {
     }
 
     public void analyser(String texte, Rappel<ReponseAnalyse> rappel) {
-        executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {
+        analyser(texte, "en", rappel);
+    }
+
+    public void analyser(String texte, String langue, Rappel<ReponseAnalyse> rappel) {
+        executer(api.analyser(new RequeteAnalyse(texte, langue)), resultat -> {
             if (resultat.etat == Resultat.Etat.SUCCES && resultat.donnees != null) {
                 List<Analyse> liste = new ArrayList<>(historique.getValue());
                 liste.add(0, new Analyse(texte, resultat.donnees));

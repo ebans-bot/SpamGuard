@@ -1,20 +1,25 @@
 {
   "algorithme_retenu": "Régression logistique",
-  "seuil_spam": 0.3,
+  "seuil_spam": 0.35,
   "nb_ham_fr_utilises": 520,
-  "date_entrainement": "2026-12-02 00:07",
+  "splits_ham_fr": {
+    "train": 353,
+    "validation": 72,
+    "test": 95
+  },
+  "date_entrainement": "2026-12-07 15:11",
   "test_fr": {
-    "seuil_spam": 0.3,
+    "seuil_spam": 0.35,
     "exactitude": 1.0,
     "precision_spam": 1.0,
     "rappel_spam": 1.0,
     "f1_spam": 1.0
   },
   "test_en": {
-    "seuil_spam": 0.3,
-    "exactitude": 0.9881,
-    "precision_spam": 0.9722,
-    "rappel_spam": 0.9375,
-    "f1_spam": 0.9545
+    "seuil_spam": 0.35,
+    "exactitude": 0.9892,
+    "precision_spam": 0.9905,
+    "rappel_spam": 0.9286,
+    "f1_spam": 0.9585
   }
 }
