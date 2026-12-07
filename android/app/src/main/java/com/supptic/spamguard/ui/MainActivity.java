@@ -44,6 +44,13 @@ public class MainActivity extends AppCompatActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> false);
+        toolbar.setOnMenuItemClickListener(item -> { 
+            if (item.getItemId() == R.id.action_modele) { 
+            startActivity(new Intent(this, ModeleActivity.class)); 
+            return true; 
+            }
+        return false; 
+        });
 
         findViewById(R.id.btnColler)
                 .setOnClickListener(view -> collerDepuisPressePapiers());
