@@ -1,5 +1,6 @@
 package com.supptic.spamguard.ui;
 
+import android.content.Intent;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.res.ColorStateList;
@@ -43,13 +44,12 @@ public class MainActivity extends AppCompatActivity {
         cardResultat = findViewById(R.id.cardResultat);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setOnMenuItemClickListener(item -> false);
-        toolbar.setOnMenuItemClickListener(item -> { 
-            if (item.getItemId() == R.id.action_modele) { 
-            startActivity(new Intent(this, ModeleActivity.class)); 
-            return true; 
+        toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_historique) {
+                startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
             }
-        return false; 
+            return false;
         });
 
         findViewById(R.id.btnColler)

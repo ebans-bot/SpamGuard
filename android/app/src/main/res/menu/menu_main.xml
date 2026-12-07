@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-<item 
-android:id="@+id/action_modele" 
-android:icon="@drawable/ic_info" 
-android:title="@string/menu_modele" 
-app:iconTint="@color/on_primary" 
-app:showAsAction="always" />
+    <item
+        android:id="@+id/action_historique"
+        android:icon="@drawable/ic_history"
+        android:title="@string/menu_historique"
+        app:iconTint="@color/on_primary"
+        app:showAsAction="always" 
+        android:id="@+id/action_modele" 
+        android:icon="@drawable/ic_info" 
+        android:title="@string/menu_modele" />
 </menu>
