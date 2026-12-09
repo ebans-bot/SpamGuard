@@ -1,7 +1,12 @@
 package com.supptic.spamguard.model;
 
+import com.google.gson.annotations.SerializedName;
+
 public class RequeteAnalyse {
+    @SerializedName("texte")
     private final String texte;
+
+    @SerializedName("langue")
     private final String langue;
 
     public RequeteAnalyse(String texte) {

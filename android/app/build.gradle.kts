@@ -3,7 +3,7 @@
 }
 
 val apiBaseUrl = providers.gradleProperty("spamguardApiBaseUrl")
-    .orElse("http://10.0.2.2:8000/")
+    .orElse("http://10.0.2.2:8001/")
     .get()
 
 android {

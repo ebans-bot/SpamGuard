@@ -120,14 +120,14 @@ Lancer l'API dans un terminal séparé :
 
 ```powershell
 cd api
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload --host 0.0.0.0 --port 8001
 ```
 
-La documentation interactive est disponible à `http://localhost:8000/docs`. Dans Android Studio, ouvrir le dossier `android/`, démarrer un émulateur Android et lancer l'application. L'émulateur utilise `10.0.2.2` pour joindre le PC hôte. Sur Android 17 (API 37), l'application demande l'autorisation d'accès au réseau local au premier appel à l'API. L'URL vaut par défaut `http://10.0.2.2:8000/` et peut être remplacée à la compilation sans modifier le code : `-PspamguardApiBaseUrl=http://10.0.2.2:8001/`. Sur un téléphone réel, utiliser l'IP locale du PC dans cette propriété et autoriser cet hôte dans `network_security_config.xml` pour le développement en HTTP.
+La documentation interactive est disponible à `http://localhost:8001/docs`. Dans Android Studio, ouvrir le dossier `android/`, démarrer un émulateur Android et lancer l'application. L'émulateur utilise `10.0.2.2` pour joindre le PC hôte. Sur Android 17 (API 37), l'application demande l'autorisation d'accès au réseau local au premier appel à l'API. L'URL Android vaut par défaut `http://10.0.2.2:8001/` ; elle peut être remplacée à la compilation avec `-PspamguardApiBaseUrl=http://10.0.2.2:PORT/`. Sur un téléphone réel, utiliser l'IP locale du PC dans cette propriété et autoriser cet hôte dans `network_security_config.xml` pour le développement en HTTP.
 
 ## 10. Extension française
 
-Les scripts et limites de l'expérimentation bilingue sont décrits dans [README_FR.md](README_FR.md). Elle produit un modèle distinct ; l'API et l'application décrites dans ce README utilisent toujours le modèle anglais de référence.
+Les scripts et limites de l'expérimentation bilingue sont décrits dans [README_FR.md](README_FR.md). L'écran d'analyse permet de choisir le modèle anglais ou le modèle bilingue expérimental.
 
 ## 11. Captures de l'application
 

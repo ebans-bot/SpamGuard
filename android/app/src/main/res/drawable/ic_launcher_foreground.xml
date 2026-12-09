@@ -3,30 +3,40 @@
     android:height="108dp"
     android:viewportWidth="512"
     android:viewportHeight="512">
-    <group
-        android:scaleX="0.68"
-        android:scaleY="0.68"
-        android:translateX="82.56"
-        android:translateY="82.56">
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M116,24 H396 A92,92 0,0 1,488 116 V396 A92,92 0,0 1,396 488 H116 A92,92 0,0 1,24 396 V116 A92,92 0,0 1,116 24 Z"
-            android:strokeColor="#DCE7FF"
-            android:strokeWidth="3" />
-        <path
-            android:fillColor="#0757D9"
-            android:pathData="M116,116 Q116,100 132,93 L235,46 Q247,40 260,46 L377,98 Q391,104 391,120 L391,173 Q391,181 384,177 L318,126 Q308,118 296,114 L247,94 L151,137 Q141,142 151,148 L353,221 Q391,235 391,272 L391,296 Q391,309 379,316 L263,385 Q250,393 237,386 L130,326 Q116,318 116,300 L116,251 Q116,242 124,247 L239,312 Q250,318 262,311 L325,274 Q338,266 323,260 L143,195 Q116,185 116,155 Z" />
-        <path
-            android:fillColor="#0646C4"
-            android:pathData="M116,251 L239,312 Q250,318 262,311 L325,274 L379,316 L263,385 Q250,393 237,386 L130,326 Q116,318 116,300 Z" />
-        <path
-            android:fillColor="#071F68"
-            android:pathData="M337,264 C337,231 363,208 397,208 H425 C459,208 482,231 482,263 C482,295 459,318 425,318 H386 L354,344 Q348,349 348,340 V315 C341,305 337,286 337,264 Z" />
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M348,258 C348,229 370,211 400,211 H426 C455,211 475,231 475,260 C475,289 455,309 426,309 H390 L361,333 V307 C352,297 348,279 348,258 Z" />
-        <path android:fillColor="#092A7B" android:pathData="M378,260a8,8 0,1 0,16 0a8,8 0,1 0,-16 0" />
-        <path android:fillColor="#092A7B" android:pathData="M404,260a8,8 0,1 0,16 0a8,8 0,1 0,-16 0" />
-        <path android:fillColor="#092A7B" android:pathData="M430,260a8,8 0,1 0,16 0a8,8 0,1 0,-16 0" />
-    </group>
+
+    <!-- Background Card with rounded corners and light blue border -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M116,16 H396 A100,100 0 0,1 496,116 V396 A100,100 0 0,1 396,496 H116 A100,100 0 0,1 16,396 V116 A100,100 0 0,1 116,16 Z"
+        android:strokeColor="#C4D7FF"
+        android:strokeWidth="8" />
+
+    <!-- Stylized Shield Background / S-Curve container -->
+    <path
+        android:fillColor="#0052FF"
+        android:pathData="M256,60 L378,98 V220 C378,330 280,400 256,420 C232,400 134,330 134,220 V98 Z" />
+
+    <!-- Top & Bottom curves of stylized S -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M256,95 C330,95 345,150 315,185 C290,215 220,225 195,255 C175,280 185,325 256,335 C305,335 335,310 345,290 L375,315 C355,345 315,365 256,365 C170,365 135,300 155,250 C175,200 250,185 285,155 C305,135 295,115 256,115 C210,115 195,135 185,155 L155,130 C175,100 210,95 256,95 Z" />
+
+    <!-- Chat / Speech Bubble at bottom right of shield -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#071F68"
+        android:strokeWidth="10"
+        android:pathData="M310,240 H435 A26,26 0 0,1 461,266 V312 A26,26 0 0,1 435,338 H370 L345,363 V338 H310 A26,26 0 0,1 284,312 V266 A26,26 0 0,1 310,240 Z" />
+
+    <!-- Three dots inside speech bubble -->
+    <path
+        android:fillColor="#071F68"
+        android:pathData="M348,289 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path
+        android:fillColor="#071F68"
+        android:pathData="M372,289 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path
+        android:fillColor="#071F68"
+        android:pathData="M396,289 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+
 </vector>
