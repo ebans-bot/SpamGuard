@@ -139,3 +139,8 @@ Captures réalisées sur un émulateur Android 17 après connexion à l'API loca
 | Analyse d'un SMS classé comme fiable | ![Résultat fiable](captures/02_analyse_fiable.png) |
 | Historique des deux analyses | ![Historique](captures/03_historique.png) |
 | Informations et métriques du modèle | ![Modèle](captures/04_modele.png) |
+
+
+## Questions de compréhension (Partie finale)
+Voir REPONSES.md (section Questions de compréhension). **Noms :** [À compléter].
+

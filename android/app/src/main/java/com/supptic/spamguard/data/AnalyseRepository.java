@@ -1,11 +1,14 @@
 package com.supptic.spamguard.data;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.google.gson.JsonParser;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.model.RequeteAnalyse;
@@ -56,6 +59,10 @@ public class AnalyseRepository {
         executer(api.infosModele(), rappel);
     }
 
+    public void verifierServeur(Rappel<EtatServeur> rappel) {
+        executer(api.etatServeur(), rappel);
+    }
+
     public void viderHistorique() {
         historique.setValue(new ArrayList<>());
     }
@@ -68,7 +75,7 @@ public class AnalyseRepository {
                 if (response.isSuccessful() && response.body() != null) {
                     rappel.surResultat(Resultat.succes(response.body()));
                 } else if (response.isSuccessful()) {
-                    rappel.surResultat(Resultat.erreur("Réponse vide du serveur."));
+                    rappel.surResultat(Resultat.erreur("R?ponse vide du serveur."));
                 } else {
                     rappel.surResultat(Resultat.erreur(messageErreur(response)));
                 }
@@ -76,8 +83,9 @@ public class AnalyseRepository {
 
             @Override
             public void onFailure(@NonNull Call<T> call, @NonNull Throwable throwable) {
-                rappel.surResultat(Resultat.erreur(
-                        "Serveur injoignable. Vérifiez que l'API (uvicorn) est démarrée."));
+                String message = throwable.getClass().getSimpleName() + " : " + throwable.getMessage();
+                Log.e("AnalyseRepository", "Echec reseau", throwable);
+                rappel.surResultat(Resultat.erreur(message));
             }
         });
     }

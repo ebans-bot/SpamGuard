@@ -4,8 +4,6 @@ import android.content.Intent;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.res.ColorStateList;
-import android.content.pm.PackageManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
@@ -13,8 +11,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
 import androidx.core.widget.NestedScrollView;
@@ -24,29 +20,27 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.Chip;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 import com.supptic.spamguard.R;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
 public class MainActivity extends AppCompatActivity {
     private static final String PREFS_LANGUE = "spamguard_preferences";
     private static final String CLE_LANGUE = "langue_analyse";
-    private static final String PERMISSION_RESEAU_LOCAL =
-            "android.permission.ACCESS_LOCAL_NETWORK";
 
     private AnalyseViewModel viewModel;
-    private ActivityResultLauncher<String> demandePermissionReseauLocal;
-    private String texteEnAttente;
-    private String langueEnAttente;
     private TextInputLayout tilMessage;
     private MaterialButton btnAnalyser;
     private LinearProgressIndicator progress;
     private MaterialCardView cardResultat;
     private MaterialButtonToggleGroup groupeLangue;
     private TextView tvAideLangue;
+    private Chip chipServeur;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +53,7 @@ public class MainActivity extends AppCompatActivity {
         cardResultat = findViewById(R.id.cardResultat);
         groupeLangue = findViewById(R.id.groupeLangue);
         tvAideLangue = findViewById(R.id.tvAideLangue);
+        chipServeur = findViewById(R.id.chipServeur);
 
         String langueEnregistree = getSharedPreferences(PREFS_LANGUE, MODE_PRIVATE)
                 .getString(CLE_LANGUE, "en");
@@ -91,24 +86,9 @@ public class MainActivity extends AppCompatActivity {
                 .setOnClickListener(view -> collerDepuisPressePapiers());
         findViewById(R.id.chipArnaque).setOnClickListener(view -> remplirExemple(true));
         findViewById(R.id.chipNormal).setOnClickListener(view -> remplirExemple(false));
+        chipServeur.setOnClickListener(view -> viewModel.verifierServeur());
 
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
-        demandePermissionReseauLocal = registerForActivityResult(
-                new ActivityResultContracts.RequestPermission(), autorisee -> {
-                    if (autorisee && texteEnAttente != null) {
-                        String texte = texteEnAttente;
-                        texteEnAttente = null;
-                        String langue = langueEnAttente;
-                        langueEnAttente = null;
-                        viewModel.analyser(texte, langue);
-                    } else if (!autorisee) {
-                        Snackbar.make(findViewById(R.id.racine),
-                                        R.string.permission_reseau_refusee,
-                                        Snackbar.LENGTH_LONG)
-                                .setAction(R.string.reessayer, view -> lancerAnalyse())
-                                .show();
-                    }
-                });
         viewModel.getAnalyse().observe(this, resultat -> {
             switch (resultat.etat) {
                 case CHARGEMENT:
@@ -130,7 +110,40 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
         });
+        viewModel.getEtatServeur().observe(this, this::afficherEtatServeur);
         btnAnalyser.setOnClickListener(view -> lancerAnalyse());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        viewModel.verifierServeur();
+    }
+
+    private void afficherEtatServeur(com.supptic.spamguard.data.Resultat<EtatServeur> resultat) {
+        int blancTransparent = ContextCompat.getColor(this, R.color.on_primary_20);
+        int vert = ContextCompat.getColor(this, R.color.safe);
+        int rouge = ContextCompat.getColor(this, R.color.danger);
+
+        switch (resultat.etat) {
+            case CHARGEMENT:
+                chipServeur.setText(R.string.serveur_verification);
+                chipServeur.setChipBackgroundColor(ColorStateList.valueOf(blancTransparent));
+                break;
+            case SUCCES:
+                if (resultat.donnees != null && "ok".equals(resultat.donnees.getStatut())) {
+                    chipServeur.setText(R.string.serveur_en_ligne);
+                    chipServeur.setChipBackgroundColor(ColorStateList.valueOf(vert));
+                } else {
+                    chipServeur.setText(R.string.serveur_hors_ligne);
+                    chipServeur.setChipBackgroundColor(ColorStateList.valueOf(rouge));
+                }
+                break;
+            case ERREUR:
+                chipServeur.setText(R.string.serveur_hors_ligne);
+                chipServeur.setChipBackgroundColor(ColorStateList.valueOf(rouge));
+                break;
+        }
     }
 
     private void lancerAnalyse() {
@@ -142,16 +155,7 @@ public class MainActivity extends AppCompatActivity {
 
         tilMessage.setError(null);
         cacherClavier();
-        String langue = langueSelectionnee();
-        if (Build.VERSION.SDK_INT >= 37
-                && checkSelfPermission(PERMISSION_RESEAU_LOCAL)
-                        != PackageManager.PERMISSION_GRANTED) {
-            texteEnAttente = texte;
-            langueEnAttente = langue;
-            demandePermissionReseauLocal.launch(PERMISSION_RESEAU_LOCAL);
-            return;
-        }
-        viewModel.analyser(texte, langue);
+        viewModel.analyser(texte, langueSelectionnee());
     }
 
     private String langueSelectionnee() {

@@ -64,4 +64,9 @@
     <string name="date_format">Entraîné le %s</string>
     <string name="source_dataset">Source : SMS Spam Collection, Almeida &amp; Hidalgo (2011), UCI Machine Learning Repository, licence CC BY 4.0.</string>
 
+
+    <!-- Etat du serveur -->
+    <string name="serveur_verification">Vérification…</string>
+    <string name="serveur_en_ligne">Serveur en ligne</string>
+    <string name="serveur_hors_ligne">Serveur hors ligne</string>
 </resources>
